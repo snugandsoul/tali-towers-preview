@@ -497,3 +497,19 @@ html.home { --hh: 93px; }
   html.home { --hh: 81px; }
 }
 @media (max-width: 380px) { .logo img { height: 46px; } }
+
+/* Logo: one step bigger again */
+.site-head .wrap { min-height: 108px; }
+.logo img { height: 78px; }
+html.home { --hh: 109px; }
+.foot-logo { height: 70px; }
+.intro .mark { width: 104px; }
+.leader figure { top: 140px; }
+.practice-detail { scroll-margin-top: 126px; }
+#evidence { scroll-margin-top: 120px; }
+@media (max-width: 860px) {
+  .site-head .wrap { min-height: 90px; }
+  .logo img { height: 62px; }
+  html.home { --hh: 91px; }
+}
+@media (max-width: 380px) { .logo img { height: 56px; } }
