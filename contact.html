@@ -67,20 +67,46 @@
         </select>
       </div>
       <div><label for="f-msg">How can we help?</label><textarea id="f-msg" name="message" required></textarea></div>
+      <input type="hidden" name="_subject" value="Tali Towers website enquiry">
+      <input type="hidden" name="_template" value="table">
+      <input type="hidden" name="_captcha" value="false">
+      <input type="hidden" name="_next" value="">
+      <div class="hp" aria-hidden="true"><label for="f-hp">Leave this empty</label><input id="f-hp" name="_honey" tabindex="-1" autocomplete="off"></div>
       <div><button class="btn" type="submit">Send enquiry</button></div>
-      <p class="form-note">This draft opens your email app with the enquiry filled in. <span class="tbc" title="To confirm with Madoda">A hosted form service to be chosen with the hosting.</span></p>
+      <p class="form-status" role="status" aria-live="polite"></p>
+      <p class="form-note">Your message goes straight to mxakwe@talitowers.co.za. We use your details only to reply to your enquiry.</p>
     </form>
   </div>
 </section>
 <script>
-  document.getElementById('enquiry').addEventListener('submit', function (e) {
-    e.preventDefault();
-    var f = e.target, v = function (n) { return f.elements[n].value.trim(); };
-    var body = 'Name: ' + v('name') + '\nOrganisation: ' + v('organisation') + '\nEmail: ' + v('email') +
-      '\nPhone: ' + v('phone') + '\nArea: ' + v('area') + '\n\n' + v('message');
-    window.location.href = 'mailto:mxakwe@talitowers.co.za?subject=' + encodeURIComponent('Website enquiry: ' + v('area')) +
-      '&body=' + encodeURIComponent(body);
-  });
+  (function () {
+    var f = document.getElementById('enquiry'), status = f.querySelector('.form-status'), btn = f.querySelector('button[type=submit]');
+    var to = 'mxakwe@talitowers.co.za';
+    // Without JavaScript the form posts to FormSubmit directly and returns here.
+    f.action = 'https://formsubmit.co/' + to; f.method = 'POST';
+    f.elements['_next'].value = location.href.split('?')[0] + '?sent=1';
+    if (/[?&]sent=1/.test(location.search)) { status.textContent = 'Thank you. Your enquiry has been sent and we will reply within two working days.'; status.className = 'form-status ok'; }
+    f.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (f.elements['_honey'].value) return;
+      var v = function (n) { return f.elements[n].value.trim(); };
+      f.elements['_subject'].value = 'Tali Towers website enquiry: ' + v('area') + ' (' + v('name') + ')';
+      var data = {}; Array.prototype.forEach.call(f.elements, function (el) { if (el.name) data[el.name] = el.value; });
+      data._replyto = v('email');
+      btn.disabled = true; btn.textContent = 'Sending...'; status.className = 'form-status'; status.textContent = '';
+      fetch('https://formsubmit.co/ajax/' + to, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(data) })
+        .then(function (r) { return r.json().then(function (j) { if (!r.ok || String(j.success) !== 'true') throw new Error(j.message || 'Not sent'); }); })
+        .then(function () {
+          f.reset(); status.className = 'form-status ok';
+          status.textContent = 'Thank you. Your enquiry has been sent to Tali Towers and we will reply within two working days.';
+        })
+        .catch(function () {
+          status.className = 'form-status err';
+          status.innerHTML = 'Sorry, the message could not be sent just now. Please email us at <a href="mailto:' + to + '">' + to + '</a>.';
+        })
+        .then(function () { btn.disabled = false; btn.textContent = 'Send enquiry'; });
+    });
+  })();
 </script>
 </main>
 <footer class="site-foot">

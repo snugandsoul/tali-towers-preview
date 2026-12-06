@@ -60,8 +60,83 @@
     requestAnimationFrame(step);
   }
 
-  // Scroll reveal (only when JavaScript runs, so nothing is ever hidden without it)
-  var targets = document.querySelectorAll('.section-head, .figure, .practice, .case, .principles li, .practice-detail, .leader, .contact-grid > *, .cta-band h2');
+  // Home page: full-screen scenes, each animated as it arrives
+  var scenes = Array.prototype.slice.call(document.querySelectorAll('.scene'));
+  if (scenes.length && 'IntersectionObserver' in window) {
+    root.classList.add('scenes-on');
+    if (!location.hash) { window.scrollTo(0, 0); window.addEventListener('load', function () { window.scrollTo(0, 0); }); }
+    var rail = document.querySelector('.rail'), bar = document.querySelector('.progress span'),
+        counter = document.querySelector('.counter b');
+    var setActive = function (sc) {
+      var i = scenes.indexOf(sc);
+      scenes.forEach(function (s) { if (s !== sc) s.classList.remove('active'); });
+      if (!sc.classList.contains('active')) {
+        sc.classList.add('active');
+        if (!reduce) sc.querySelectorAll('[data-to]').forEach(countUp);
+      }
+      if (bar) bar.style.setProperty('--p', (i + 1) / scenes.length);
+      if (counter) counter.textContent = ('0' + (i + 1)).slice(-2);
+      if (rail) {
+        rail.querySelectorAll('a').forEach(function (a) { a.classList.toggle('on', a.getAttribute('data-for') === sc.id); });
+        rail.classList.toggle('dark', /manifesto|record|finale/.test(sc.className));
+      }
+      document.dispatchEvent(new CustomEvent('scenechange', { detail: sc }));
+    };
+    var sio = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) setActive(en.target); });
+    }, { rootMargin: '-48% 0px -48% 0px', threshold: 0 });
+    scenes.forEach(function (s) { sio.observe(s); });
+    // Desktop keyboard: arrows move a whole scene
+    document.addEventListener('keydown', function (e) {
+      if (root.classList.contains('intro-on') || /input|textarea|select|button/i.test((e.target || {}).tagName || '')) return;
+      var cur = scenes.indexOf(document.querySelector('.scene.active')), to = null;
+      if (e.key === 'ArrowDown' || e.key === 'PageDown') to = cur + 1;
+      if (e.key === 'ArrowUp' || e.key === 'PageUp') to = cur - 1;
+      if (to === null || to < 0 || to >= scenes.length) return;
+      e.preventDefault();
+      scenes[to].scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
+    });
+  }
+
+  // Practice panel: tabs, cycling on their own until the visitor chooses
+  var pt = document.querySelector('.pt');
+  if (pt) {
+    var tabs = Array.prototype.slice.call(pt.querySelectorAll('[role=tab]')), timer = pt.querySelector('.pt-timer span'),
+        cycle = null, chosen = false, ptScene = pt.closest('.scene');
+    var show = function (n, focus) {
+      tabs.forEach(function (t, k) {
+        var on = k === n;
+        t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1;
+        document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+      });
+      if (focus) tabs[n].focus();
+      if (window.innerWidth <= 980) tabs[n].scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' });
+    };
+    var restartTimer = function () { if (!timer) return; timer.classList.remove('run'); void timer.offsetWidth; if (!chosen && !reduce) timer.classList.add('run'); };
+    var stop = function () { clearInterval(cycle); cycle = null; if (timer) timer.classList.remove('run'); };
+    var start = function () {
+      if (chosen || reduce || cycle) return;
+      restartTimer();
+      cycle = setInterval(function () {
+        if (document.hidden) return;
+        var cur = tabs.findIndex(function (t) { return t.getAttribute('aria-selected') === 'true'; });
+        show((cur + 1) % tabs.length); restartTimer();
+      }, 6000);
+    };
+    tabs.forEach(function (t, k) {
+      t.addEventListener('click', function () { chosen = true; stop(); show(k); });
+      t.addEventListener('keydown', function (e) {
+        var d = (e.key === 'ArrowRight' || e.key === 'ArrowDown') ? 1 : (e.key === 'ArrowLeft' || e.key === 'ArrowUp') ? -1 : 0;
+        if (!d) return; e.preventDefault(); e.stopPropagation(); chosen = true; stop(); show((k + d + tabs.length) % tabs.length, true);
+      });
+    });
+    document.addEventListener('scenechange', function (e) { if (e.detail === ptScene) start(); else stop(); });
+  }
+
+  // Scroll reveal on the inner pages (only when JavaScript runs, so nothing is ever hidden without it)
+  var targets = Array.prototype.filter.call(
+    document.querySelectorAll('.section-head, .figure, .practice, .case, .principles li, .practice-detail, .leader, .contact-grid > *, .cta-band h2'),
+    function (el) { return !el.closest('.scene'); });
   if (!('IntersectionObserver' in window) || reduce) {
     document.querySelectorAll('[data-to]').forEach(function (el) { el.textContent = el.getAttribute('data-final'); });
     return;
