@@ -454,3 +454,15 @@ html.home { --hh: 77px; scroll-snap-type: y mandatory; scroll-padding-top: var(-
   .next span { display: none; }
   .next { bottom: 10px; }
 }
+
+/* Evidence: published statements, quoted with source and date */
+.evidence { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.ev { margin: 0; background: #fff; border: 1px solid var(--line); border-left: 4px solid var(--orange); border-radius: var(--radius); padding: 28px 26px; box-shadow: var(--shadow); display: flex; flex-direction: column; }
+.ev blockquote { margin: 0 0 14px; font-family: var(--serif); font-size: clamp(1.2rem, 1.05rem + .5vw, 1.45rem); line-height: 1.3; color: var(--navy); font-weight: 600; }
+.ev p { font-size: .97rem; }
+.ev figcaption { margin-top: auto; padding-top: 14px; border-top: 1px solid var(--line); font-size: .9rem; color: var(--body); }
+.ev figcaption a { display: inline-block; margin-top: 6px; font-weight: 600; }
+#evidence { scroll-margin-top: 80px; }
+.ev-link { margin: 14px 0 0; font-weight: 600; }
+@media (max-width: 980px) { .evidence { grid-template-columns: 1fr; } }
+@media (max-width: 980px) { .ev-link { margin-top: 6px; } }
