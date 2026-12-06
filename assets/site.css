@@ -513,3 +513,27 @@ html.home { --hh: 109px; }
   html.home { --hh: 91px; }
 }
 @media (max-width: 380px) { .logo img { height: 56px; } }
+
+/* Animated logo: the tower builds itself on each page load */
+.logo-svg { display: block; height: 78px; width: auto; aspect-ratio: 170 / 50; overflow: visible; }
+.logo-svg .lm rect, .logo-svg text { transform-box: fill-box; }
+.logo-svg .b1, .logo-svg .b2 { transform-origin: left center; animation: lgBar .7s var(--ease) backwards; }
+.logo-svg .b1 { animation-delay: .1s; }
+.logo-svg .b2 { animation-delay: .25s; }
+.logo-svg .stem { transform-origin: center bottom; animation: lgRise .8s cubic-bezier(.3,1.35,.5,1) .4s backwards; }
+.logo-svg .acc { animation: lgDrop .6s cubic-bezier(.3,1.5,.5,1) .85s backwards, lgGlow 7s ease-in-out 2.5s infinite; }
+.logo-svg .t1 { animation: lgText .7s var(--ease) .75s both; }
+.logo-svg .t2 { animation: lgText .7s var(--ease) .95s both; }
+@keyframes lgBar { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes lgRise { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+@keyframes lgDrop { from { transform: translateY(-16px); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes lgText { from { transform: translateX(-8px); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes lgGlow { 0%, 86%, 100% { fill: #F79635; filter: none; } 92% { fill: #FFB25C; filter: drop-shadow(0 0 3px rgba(247,150,53,.85)); } }
+.logo .stem, .logo .acc, .logo .b1, .logo .b2 { transition: transform .35s var(--ease); }
+.logo:hover .stem { transform: scaleY(1.08); }
+.logo:hover .acc { transform: translateY(-2px); }
+.logo:hover .b1 { transform: translateX(2px); }
+.intro-on .logo-svg * { animation-play-state: paused; }
+@media (max-width: 860px) { .logo-svg { height: 62px; } }
+@media (max-width: 380px) { .logo-svg { height: 56px; } }
+@media (prefers-reduced-motion: reduce) { .logo-svg * { animation: none !important; } }
