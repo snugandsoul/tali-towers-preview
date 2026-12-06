@@ -3,6 +3,17 @@
   var root = document.documentElement;
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  // Footer logo: build the tower when it scrolls into view
+  var fl = document.querySelector('.foot-logo');
+  if (fl) {
+    if ('IntersectionObserver' in window && !reduce) {
+      var fio = new IntersectionObserver(function (es) {
+        es.forEach(function (e) { if (e.isIntersecting) { fl.classList.add('play'); fio.disconnect(); } });
+      }, { threshold: 0.6 });
+      fio.observe(fl);
+    } else { fl.classList.add('play'); }
+  }
+
   // Mobile menu
   var btn = document.querySelector('.menu-toggle'), nav = document.getElementById('nav');
   if (btn && nav) btn.addEventListener('click', function () {

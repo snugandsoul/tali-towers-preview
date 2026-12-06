@@ -537,3 +537,10 @@ html.home { --hh: 109px; }
 @media (max-width: 860px) { .logo-svg { height: 62px; } }
 @media (max-width: 380px) { .logo-svg { height: 56px; } }
 @media (prefers-reduced-motion: reduce) { .logo-svg * { animation: none !important; } }
+
+/* Footer logo: same build-up, played when it scrolls into view */
+.logo-svg.foot-logo { height: 70px; margin-bottom: 20px; }
+.foot-logo:not(.play) * { animation-play-state: paused; }
+.foot-logo .acc { animation-name: lgDrop, lgGlowW; }
+@keyframes lgGlowW { 0%, 86%, 100% { fill: #F79635; filter: none; } 92% { fill: #FFC27F; filter: drop-shadow(0 0 4px rgba(247,150,53,.9)); } }
+.intro-on .foot-logo * { animation-play-state: paused; }
