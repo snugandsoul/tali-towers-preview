@@ -466,3 +466,4 @@ html.home { --hh: 77px; scroll-snap-type: y mandatory; scroll-padding-top: var(-
 .ev-link { margin: 14px 0 0; font-weight: 600; }
 @media (max-width: 980px) { .evidence { grid-template-columns: 1fr; } }
 @media (max-width: 980px) { .ev-link { margin-top: 6px; } }
+@media (min-width: 981px) { .evidence { grid-template-columns: repeat(6, 1fr); } .ev { grid-column: span 2; } .ev:nth-child(4), .ev:nth-child(5) { grid-column: span 3; } }
