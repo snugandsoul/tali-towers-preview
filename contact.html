@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en-ZA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact | Tali Towers</title>
+<meta name="description" content="Start a confidential conversation with Tali Towers.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="assets/logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,600;1,8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<div class="draft-bar">Draft for review. Items marked <span class="tbc" title="To confirm with Madoda">like this</span> are still to be confirmed.</div>
+<header class="site-head">
+  <div class="wrap">
+    <a class="logo" href="index.html"><img src="assets/logo-dark.svg" alt="Tali Towers home" width="170" height="50"></a>
+    <button class="menu-toggle" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav class="nav" id="nav">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="practice-areas.html">Practice areas</a>
+      <a href="selected-work.html">Selected work</a>
+      <a href="leadership.html">Leadership</a>
+      <a class="btn" href="contact.html">Contact us</a>
+    </nav>
+  </div>
+</header>
+<main>
+<section class="page-hero has-bg" style="--bg-4k:url(images/johannesburg-4k.jpg);--bg-sm:url(images/johannesburg-1920.jpg)">
+  <div class="wrap">
+    <div class="eyebrow">Contact</div>
+    <h1>Start a confidential conversation.</h1>
+    <p class="lead">Email us or use the form. Tell us about the challenge and we will come back to you within two working days.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap contact-grid">
+    <div>
+      <ul class="contact-list">
+        <li><span class="label">Email</span><a href="mailto:mxakwe@talitowers.co.za">mxakwe@talitowers.co.za</a></li>
+        <li><span class="label">Based in</span>Johannesburg, South Africa</li>
+        <li><span class="label">LinkedIn</span><a href="https://www.linkedin.com/in/madoda-mxakwe-63146154/" rel="noopener">Madoda Mxakwe</a></li>
+      </ul>
+    </div>
+    <form id="enquiry">
+      <div class="row2">
+        <div><label for="f-name">Name</label><input id="f-name" name="name" required autocomplete="name"></div>
+        <div><label for="f-org">Organisation</label><input id="f-org" name="organisation" autocomplete="organization"></div>
+      </div>
+      <div class="row2">
+        <div><label for="f-email">Email</label><input id="f-email" name="email" type="email" required autocomplete="email"></div>
+        <div><label for="f-phone">Phone</label><input id="f-phone" name="phone" type="tel" autocomplete="tel"></div>
+      </div>
+      <div>
+        <label for="f-area">Area of interest</label>
+        <select id="f-area" name="area">
+          <option>Strategy and turnaround</option>
+          <option>Project and programme management</option>
+          <option>Leadership and executive coaching</option>
+          <option>Business development and African market entry</option>
+          <option>Reputation, stakeholder relations and communications</option>
+          <option>Not sure yet</option>
+        </select>
+      </div>
+      <div><label for="f-msg">How can we help?</label><textarea id="f-msg" name="message" required></textarea></div>
+      <div><button class="btn" type="submit">Send enquiry</button></div>
+      <p class="form-note">This draft opens your email app with the enquiry filled in. <span class="tbc" title="To confirm with Madoda">A hosted form service to be chosen with the hosting.</span></p>
+    </form>
+  </div>
+</section>
+<script>
+  document.getElementById('enquiry').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var f = e.target, v = function (n) { return f.elements[n].value.trim(); };
+    var body = 'Name: ' + v('name') + '\nOrganisation: ' + v('organisation') + '\nEmail: ' + v('email') +
+      '\nPhone: ' + v('phone') + '\nArea: ' + v('area') + '\n\n' + v('message');
+    window.location.href = 'mailto:mxakwe@talitowers.co.za?subject=' + encodeURIComponent('Website enquiry: ' + v('area')) +
+      '&body=' + encodeURIComponent(body);
+  });
+</script>
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <img src="assets/logo.svg" alt="Tali Towers" style="height:38px;margin-bottom:18px">
+        <p>A boutique strategy, turnaround and delivery advisory firm. Johannesburg, working across Africa.</p>
+      </div>
+      <div>
+        <h4>The firm</h4>
+        <ul>
+          <li><a href="about.html">About</a></li>
+          <li><a href="practice-areas.html">Practice areas</a></li>
+          <li><a href="selected-work.html">Selected work</a></li>
+          <li><a href="leadership.html">Leadership</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="mailto:mxakwe@talitowers.co.za">mxakwe@talitowers.co.za</a></li>
+          <li>Johannesburg, South Africa</li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-base">
+      <span>&copy; 2026 Tali Towers (Pty) Ltd. All rights reserved.</span>
+      <span><span class="tbc" title="To confirm with Madoda">Privacy notice (POPIA) to add</span></span>
+    </div>
+  </div>
+</footer>
+<script src="assets/site.js" defer></script>
+</body>
+</html>
