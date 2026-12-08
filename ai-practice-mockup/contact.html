@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en-ZA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact | Tali Towers</title>
+<meta name="description" content="Start a confidential conversation with Tali Towers.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="assets/logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,600;1,8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css?v=c057ddf0">
+</head>
+<body>
+<div class="draft-bar">Mock-up for discussion: a proposed sixth practice, AI strategy and governance. Not part of the agreed site.</div>
+<header class="site-head">
+  <div class="wrap">
+    <a class="logo" href="index.html" aria-label="Tali Towers home"><svg class="logo-svg" viewBox="0 0 170 50" aria-hidden="true" focusable="false"><g class="lm"><rect class="b1" x="5" y="0" width="34" height="7" fill="#122658"/><rect class="b2" x="0" y="10" width="29" height="7" fill="#122658"/><rect class="stem" x="15" y="17" width="9" height="33" fill="#122658"/><rect class="acc" x="5" y="20" width="6" height="13" fill="#F79635"/></g><text class="t1" x="50" y="22" font-family="Poppins, Century Gothic, Avenir Next, Arial, sans-serif" font-size="19" font-weight="600" letter-spacing="1.5" fill="#122658">TALI</text><text class="t2" x="50" y="47" font-family="Poppins, Century Gothic, Avenir Next, Arial, sans-serif" font-size="19" font-weight="500" letter-spacing="1.5" fill="#E8822A">TOWERS</text></svg></a>
+    <button class="menu-toggle" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav class="nav" id="nav">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="practice-areas.html">Practice areas</a>
+      <a href="selected-work.html">Selected work</a>
+      <a href="leadership.html">Leadership</a>
+      <a class="btn" href="contact.html">Contact us</a>
+    </nav>
+  </div>
+</header>
+<main>
+<section class="page-hero has-bg" style="--bg-4k:url(images/johannesburg-4k.jpg);--bg-sm:url(images/johannesburg-1920.jpg)">
+  <div class="wrap">
+    <div class="eyebrow">Contact</div>
+    <h1>Start a confidential conversation.</h1>
+    <p class="lead">Email us or use the form. Tell us about the challenge and we will come back to you within two working days.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap contact-grid">
+    <div>
+      <ul class="contact-list">
+        <li><span class="label">Email</span><a href="mailto:mxakwe@talitowers.co.za">mxakwe@talitowers.co.za</a></li>
+        <li><span class="label">Based in</span>Johannesburg, South Africa</li>
+        <li><span class="label">LinkedIn</span><a href="https://www.linkedin.com/in/madoda-mxakwe-63146154/" rel="noopener">Madoda Mxakwe</a></li>
+      </ul>
+    </div>
+    <form id="enquiry">
+      <div class="row2">
+        <div><label for="f-name">Name</label><input id="f-name" name="name" required autocomplete="name"></div>
+        <div><label for="f-org">Organisation</label><input id="f-org" name="organisation" autocomplete="organization"></div>
+      </div>
+      <div class="row2">
+        <div><label for="f-email">Email</label><input id="f-email" name="email" type="email" required autocomplete="email"></div>
+        <div><label for="f-phone">Phone</label><input id="f-phone" name="phone" type="tel" autocomplete="tel"></div>
+      </div>
+      <div>
+        <label for="f-area">Area of interest</label>
+        <select id="f-area" name="area">
+          <option>Strategy and turnaround</option>
+          <option>Project and programme management</option>
+          <option>Leadership and executive coaching</option>
+          <option>Business development and advisory</option>
+          <option>Reputation, stakeholder relations and communications</option>
+          <option>AI strategy and governance</option>
+          <option>Not sure yet</option>
+        </select>
+      </div>
+      <div><label for="f-msg">How can we help?</label><textarea id="f-msg" name="message" required></textarea></div>
+      <input type="hidden" name="_subject" value="Tali Towers website enquiry">
+      <input type="hidden" name="_template" value="table">
+      <input type="hidden" name="_captcha" value="false">
+      <input type="hidden" name="_next" value="">
+      <div class="hp" aria-hidden="true"><label for="f-hp">Leave this empty</label><input id="f-hp" name="_honey" tabindex="-1" autocomplete="off"></div>
+      <div class="consent"><input type="checkbox" id="f-consent" name="consent" value="Yes" required><label for="f-consent">I have read the <a href="privacy.html" target="_blank">privacy notice</a> and agree that Tali Towers may use my details to reply to this enquiry. My message passes through FormSubmit, an email service that may store it outside South Africa.</label></div>
+      <div><button class="btn" type="submit">Send enquiry</button></div>
+      <p class="form-status" role="status" aria-live="polite"></p>
+      <p class="form-note">Your message goes straight to mxakwe@talitowers.co.za. We use your details only to reply to your enquiry. See our <a href="privacy.html">privacy notice</a>.</p>
+    </form>
+  </div>
+</section>
+<script>
+  (function () {
+    var f = document.getElementById('enquiry'), status = f.querySelector('.form-status'), btn = f.querySelector('button[type=submit]');
+    var to = 'mxakwe@talitowers.co.za';
+    // Without JavaScript the form posts to FormSubmit directly and returns here.
+    f.action = 'https://formsubmit.co/' + to; f.method = 'POST';
+    f.elements['_next'].value = location.href.split('?')[0] + '?sent=1';
+    if (/[?&]sent=1/.test(location.search)) { status.textContent = 'Thank you. Your enquiry has been sent and we will reply within two working days.'; status.className = 'form-status ok'; }
+    f.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (f.elements['_honey'].value) return;
+      var v = function (n) { return f.elements[n].value.trim(); };
+      f.elements['_subject'].value = 'Tali Towers website enquiry: ' + v('area') + ' (' + v('name') + ')';
+      var data = {}; Array.prototype.forEach.call(f.elements, function (el) { if (el.name) data[el.name] = el.value; });
+      data._replyto = v('email');
+      btn.disabled = true; btn.textContent = 'Sending...'; status.className = 'form-status'; status.textContent = '';
+      fetch('https://formsubmit.co/ajax/' + to, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(data) })
+        .then(function (r) { return r.json().then(function (j) { if (!r.ok || String(j.success) !== 'true') throw new Error(j.message || 'Not sent'); }); })
+        .then(function () {
+          f.reset(); status.className = 'form-status ok';
+          status.textContent = 'Thank you. Your enquiry has been sent to Tali Towers and we will reply within two working days.';
+        })
+        .catch(function () {
+          status.className = 'form-status err';
+          status.innerHTML = 'Sorry, the message could not be sent just now. Please email us at <a href="mailto:' + to + '">' + to + '</a>.';
+        })
+        .then(function () { btn.disabled = false; btn.textContent = 'Send enquiry'; });
+    });
+  })();
+</script>
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <svg class="logo-svg foot-logo" viewBox="0 0 170 50" role="img" aria-label="Tali Towers"><g class="lm"><rect class="b1" x="5" y="0" width="34" height="7" fill="#FFFFFF"/><rect class="b2" x="0" y="10" width="29" height="7" fill="#FFFFFF"/><rect class="stem" x="15" y="17" width="9" height="33" fill="#FFFFFF"/><rect class="acc" x="5" y="20" width="6" height="13" fill="#F79635"/></g><text class="t1" x="50" y="22" font-family="Poppins, Century Gothic, Avenir Next, Arial, sans-serif" font-size="19" font-weight="500" letter-spacing="1.5" fill="#FFFFFF">TALI</text><text class="t2" x="50" y="47" font-family="Poppins, Century Gothic, Avenir Next, Arial, sans-serif" font-size="19" font-weight="400" letter-spacing="1.5" fill="#F79635">TOWERS</text></svg>
+        <p>A boutique consulting and advisory firm for private and public sector organisations. Based in Johannesburg.</p>
+      </div>
+      <div>
+        <h4>The firm</h4>
+        <ul>
+          <li><a href="about.html">About</a></li>
+          <li><a href="practice-areas.html">Practice areas</a></li>
+          <li><a href="selected-work.html">Selected work</a></li>
+          <li><a href="leadership.html">Leadership</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="mailto:mxakwe@talitowers.co.za">mxakwe@talitowers.co.za</a></li>
+          <li>Johannesburg, South Africa</li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-base">
+      <span>&copy; 2026 Tali Towers (Pty) Ltd. All rights reserved.</span>
+      <span><a href="privacy.html">Privacy notice (POPIA)</a></span>
+    </div>
+  </div>
+</footer>
+<script src="assets/site.js?v=2560010a" defer></script>
+</body>
+</html>

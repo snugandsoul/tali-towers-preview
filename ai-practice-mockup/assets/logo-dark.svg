@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 170 50" role="img" aria-label="Tali Towers">
+  <!-- Navy version for light backgrounds. Redrawn from the 2025 profile logo; replace with the original vector file when supplied. -->
+  <g>
+    <rect x="5" y="0" width="34" height="7" fill="#122658"/>
+    <rect x="0" y="10" width="29" height="7" fill="#122658"/>
+    <rect x="15" y="17" width="9" height="33" fill="#122658"/>
+    <rect x="5" y="20" width="6" height="13" fill="#F79635"/>
+  </g>
+  <text x="50" y="22" font-family="Poppins, Century Gothic, Avenir Next, Arial, sans-serif" font-size="19" font-weight="600" letter-spacing="1.5" fill="#122658">TALI</text>
+  <text x="50" y="47" font-family="Poppins, Century Gothic, Avenir Next, Arial, sans-serif" font-size="19" font-weight="500" letter-spacing="1.5" fill="#E8822A">TOWERS</text>
+</svg>
